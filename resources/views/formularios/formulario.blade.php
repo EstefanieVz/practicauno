@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro Estelar | Formulario Dark</title>
+    <title>Registro Estelar | Laravel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&display=swap" rel="stylesheet">
     
@@ -20,7 +20,6 @@
 
         body {
             font-family: 'Montserrat', sans-serif;
-            /* El mismo fondo de la página de error */
             background: radial-gradient(ellipse at bottom, var(--bg-deep-blue) 0%, var(--bg-dark) 100%);
             min-height: 100vh;
             display: flex;
@@ -30,23 +29,22 @@
             color: var(--white);
         }
 
-        /* --- Tarjeta con Efecto Cristal (Glassmorphism) --- */
+        /* --- Tarjeta Glassmorphism --- */
         .form-card {
             background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             padding: 2.5rem;
             border-radius: 20px;
             width: 100%;
-            max-width: 450px;
+            max-width: 500px;
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
         }
 
         .form-card h2 {
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 2px;
             text-align: center;
             margin-bottom: 2rem;
             background: linear-gradient(to right, var(--blue-neon), var(--purple-neon));
@@ -55,176 +53,159 @@
         }
 
         .form-label {
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 0.75rem;
+            font-weight: 700;
             color: var(--blue-neon);
             text-transform: uppercase;
-            margin-left: 5px;
+            margin-bottom: 8px;
+            display: block;
         }
 
-        /* --- Inputs Estilo Oscuro --- */
+        /* --- Inputs Oscuros --- */
         .form-control {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--white);
+            background: rgba(0, 0, 0, 0.4) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: var(--white) !important;
             border-radius: 10px;
             padding: 12px;
             transition: all 0.3s ease;
         }
 
         .form-control:focus {
-            background: rgba(0, 0, 0, 0.5);
-            color: var(--white);
-            border-color: var(--blue-neon);
-            box-shadow: 0 0 15px rgba(0, 225, 255, 0.3);
+            background: rgba(0, 0, 0, 0.6) !important;
+            border-color: var(--purple-neon) !important;
+            box-shadow: 0 0 15px rgba(189, 0, 255, 0.3) !important;
             outline: none;
         }
 
-        /* --- Validaciones Neón --- */
-        .form-control.is-invalid {
-            border-color: var(--error-neon) !important;
-            box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
-        }
-
-        .form-control.is-valid {
-            border-color: var(--success-neon) !important;
-            box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
-        }
-
-        .error-text {
+        /* --- Mensajes de Error (Laravel + JS) --- */
+        .txt-error {
             color: var(--error-neon);
             font-size: 0.75rem;
-            margin-top: 5px;
             font-weight: 600;
-            display: none;
+            margin-top: 5px;
+            min-height: 18px;
+            display: block;
         }
 
         /* --- Botón de Envío --- */
         .btn-submit {
             background: transparent;
-            color: var(--blue-neon);
-            border: 2px solid var(--blue-neon);
+            color: var(--white);
+            border: 2px solid var(--purple-neon);
             width: 100%;
             padding: 12px;
             border-radius: 50px;
             font-weight: 700;
             text-transform: uppercase;
-            margin-top: 1.5rem;
+            margin-top: 1rem;
             transition: all 0.3s ease;
-            cursor: pointer;
+            box-shadow: 0 0 10px rgba(189, 0, 255, 0.2);
         }
 
         .btn-submit:hover {
+            background: var(--purple-neon);
+            box-shadow: 0 0 30px rgba(189, 0, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Contenedor principal (se mantiene igual) */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 500px; /* El botón ahora respetará este ancho máximo */
+        }
+
+        /* ESTILOS DEL BOTÓN ACTUALIZADOS */
+        .btn-usuarios {
+            text-decoration: none;
+            color: var(--blue-neon);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            padding: 12px 30px;
+            border: 2px solid var(--blue-neon);
+            border-radius: 50px;
+            background: rgba(0, 225, 255, 0.05);
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(0, 225, 255, 0.1);
+            gap: 10px;
+
+            /* --- CAMBIOS CLAVE AQUÍ --- */
+            display: flex;           /* Cambiado de inline-flex a flex */
+            width: 100%;             /* Fuerza a ocupar todo el ancho del padre */
+            justify-content: center; /* Centra el texto y el icono horizontalmente */
+            align-items: center;     /* Centra verticalmente */
+        }
+
+        .btn-usuarios:hover {
             background: var(--blue-neon);
             color: var(--bg-dark);
-            box-shadow: 0 0 25px rgba(0, 225, 255, 0.5);
-            transform: translateY(-2px);
+            box-shadow: 0 0 30px var(--blue-neon);
+            transform: translateY(-3px);
         }
     </style>
 </head>
 <body>
-
 <div class="form-card">
-    <h2>Registro</h2>
-    <form id="registrationForm" novalidate>
+    <h2>Misión Registro</h2>
+
+        <div class="text-end mb-4 w-100" style="max-width: 500px;">
+        <a href="{{ route('mostrar') }}" class="btn-usuarios">
+            <span class="icon">🚀</span> Usuarios
+        </a>
+    </div>
+
+    <form action="{{ route('guardar') }}" method="GET" id="spaceForm">
         
         <div class="mb-3">
-            <label class="form-label">Usuario</label>
-            <input type="text" id="userName" class="form-control" placeholder="Nombre de astronauta">
-            <div id="nameError" class="error-text">Mínimo 3 letras, sin números.</div>
+            <label class="form-label">Nombre</label>
+            <input id="nombre" name="nombre" class="form-control" value="{{ old('nombre') }}">
+            <label class="txt-error" id="txt-nombre">
+                @error('nombre') {{ $message }} @enderror
+            </label>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" id="userEmail" class="form-control" placeholder="correo@estelar.com">
-            <div id="emailError" class="error-text">Email no válido.</div>
+            <label class="form-label">Apellidos</label>
+            <input id="apellidos" name="apellidos" class="form-control" value="{{ old('apellidos') }}">
+            <label class="txt-error" id="txt-apellidos">
+                @error('apellidos') {{ $message }} @enderror
+            </label>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" id="userPass" class="form-control" placeholder="••••••••">
-            <div id="passError" class="error-text">Min. 8 caracteres (letras y números).</div>
+            <label class="form-label">Edad</label>
+            <input id="telefono" name="edad" class="form-control" value="{{ old('edad') }}">
+            <label class="txt-error" id="txt-telefono">
+                @error('edad') {{ $message }} @enderror
+            </label>
         </div>
 
-        {{-- <button type="submit" class="btn-submit">Lanzamiento</button> --}}
-        <button onclick="validar()" class="btn-submit">Lanzamiento</button>
-
-    </form>
-{{-- 
-    <form action="">
-        <div>
-            <label for="">Nombre</label>
-            <input required id="nombre" name="nombre"><br>
-            <label style="color:red" id="txt-nombre"></label>
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input id="telefono" name="telefono" class="form-control" value="{{ old('telefono') }}">
+            <label class="txt-error" id="txt-telefono">
+                @error('telefono') {{ $message }} @enderror
+            </label>
         </div>
+
+        <div class="mb-3">
+            <label class="form-label">Correo Electrónico</label>
+            <input id="correo" name="correo" class="form-control" value="{{ old('correo') }}">
+            <label class="txt-error" id="txt-correo">
+                @error('correo') {{ $message }} @enderror
+            </label>
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar Datos</button>
     </form>
-</div> --}}
+</div>
 
-<script>
-  
-//   function validar(){
-//         var nombre = document.getElementById("nombre").value;
-//         if(nombre==''){
-//             alert("⚠️ Todos los campos son obligatorios.");
-//             return false;
-//         }
-//     }
-
-    function validar(){
-        var usuario = document.getElementById("userName").value;
-        var email = document.getElementById("userEmail").value;
-        var password = document.getElementById("userPass").value;
-        if(usuario=='' || email=='' || password==''){
-            alert("⚠️ Todos los campos son obligatorios.");
-            return false;
-        }
-    }
-
-    const form = document.getElementById('registrationForm');
-    const inputs = document.querySelectorAll('.form-control');
-
-    const patterns = {
-        userName: /^[a-zA-ZÀ-ÿ\s]{3,40}$/,
-        userEmail: /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/,
-        userPass: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/
-    };
-
-    const validateField = (input) => {
-        const fieldId = input.id;
-        const value = input.value.trim();
-        const isValid = patterns[fieldId].test(value);
-        const errorDiv = document.getElementById(fieldId.replace('user', '').toLowerCase() + 'Error');
-
-        if (isValid) {
-            input.classList.remove('is-invalid');
-            input.classList.add('is-valid');
-            errorDiv.style.display = 'none';
-            return true;
-        } else {
-            input.classList.remove('is-valid');
-            input.classList.add('is-invalid');
-            errorDiv.style.display = 'block';
-            return false;
-        }
-    };
-
-    inputs.forEach(input => {
-        input.addEventListener('keyup', () => validateField(input));
-        input.addEventListener('blur', () => validateField(input));
-    });
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        let valid = true;
-        inputs.forEach(input => { if(!validateField(input)) valid = false; });
-
-        if(valid) {
-            alert('🚀 ¡Misión iniciada! Datos enviados correctamente.');
-            form.reset();
-            inputs.forEach(i => i.classList.remove('is-valid'));
-        }
-    });
-</script>
 
 </body>
 </html>
