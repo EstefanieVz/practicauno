@@ -6,7 +6,7 @@
     <title>Registro Estelar | Laravel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&display=swap" rel="stylesheet">
-    
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <style>
         :root {
             --bg-dark: #090a0f;
@@ -160,9 +160,9 @@
         </a>
     </div>
 
-    <form action="{{ route('guardar') }}" method="GET" id="spaceForm">
+    <form action="{{ route('guardar') }}" method="POST" id="spaceForm">
         
-        <div class="mb-3">
+        @csrf<div class="mb-3">
             <label class="form-label">Nombre</label>
             <input id="nombre" name="nombre" class="form-control" value="{{ old('nombre') }}">
             <label class="txt-error" id="txt-nombre">
@@ -178,10 +178,10 @@
             </label>
         </div>
 
-        <div class="mb-3">
+                <div class="mb-3">
             <label class="form-label">Edad</label>
-            <input id="telefono" name="edad" class="form-control" value="{{ old('edad') }}">
-            <label class="txt-error" id="txt-telefono">
+            <input id="edad" name="edad" class="form-control" value="{{ old('edad') }}">
+            <label class="txt-error" id="txt-edad">
                 @error('edad') {{ $message }} @enderror
             </label>
         </div>
@@ -195,11 +195,17 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Correo Electrónico</label>
-            <input id="correo" name="correo" class="form-control" value="{{ old('correo') }}">
-            <label class="txt-error" id="txt-correo">
-                @error('correo') {{ $message }} @enderror
-            </label>
+    <label class="form-label">Correo Electrónico</label>
+    <input id="correo" name="correo" class="form-control" value="{{ old('correo') }}">
+    <label class="txt-error" id="txt-correo">
+        @error('correo') 
+            {{ $message }} 
+        @enderror
+    </label>
+</div>
+
+        <div class="mb-4 d-flex justify-content-center">
+            <div class="g-recaptcha" data-sitekey="6LcyDFAsAAAAANSBmbeMFK7qSVxI6AfoQeNGXPiX"></div>
         </div>
 
         <button type="submit" class="btn-submit">Enviar Datos</button>

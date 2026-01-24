@@ -115,42 +115,94 @@
             color: var(--blue-neon);
             background: rgba(0, 225, 255, 0.05);
         }
+
+        /* --- Estilo del Buscador --- */
+        .search-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 225, 255, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: var(--white) !important;
+            border-radius: 10px;
+            flex-grow: 1;
+        }
+
+        .btn-filter {
+            background: transparent;
+            color: var(--blue-neon);
+            border: 1px solid var(--blue-neon);
+            padding: 0 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-filter:hover {
+            background: var(--blue-neon);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px var(--blue-neon);
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <a href="javascript:history.back()" class="btn-back">
-        <span>←</span> Volver al Registro
-    </a>
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="{{ route('index') }}" class="btn-back">
+                <span>←</span> Volver al Registro
+            </a>
+                        
+            @if($query)
+                <a href="{{ route('mostrar') }}" class="btn-back" style="border-color: var(--purple-neon); color: var(--purple-neon);">
+                    ✕ Limpiar Búsqueda
+                </a>
+            @endif
+        </div>
 
     <h2>Base de Datos de Usuarios</h2>
 
-    <div class="table-container">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Apellidos</th>
-                    <th>Correo Electrónico</th>
-                    <th>Edad</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($usuarios as $usuario)
-                <tr>
-                    <td class="id-badge">#{{ $usuario->id }}</td>
-                    <td>{{ $usuario->nombre }}</td>
-                    <td>{{ $usuario->apellidos }}</td>
-                    <td style="color: var(--blue-neon)">{{ $usuario->correo }}</td>
-                    <td>{{ $usuario->edad }} años</td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-</div>
+    <form action="{{ route('mostrar') }}" method="GET" class="search-box">
+        <input type="text" 
+               name="buscar" 
+               class="form-control search-input" 
+               placeholder="🔍 Escanear por nombre, apellido o correo..." 
+               value="{{ $query ?? '' }}">
+        <button type="submit" class="btn-filter">Filtrar</button>
+    </form>
 
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellidos</th>
+                        <th>Correo Electrónico</th>
+                        <th>Edad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($usuarios as $usuario)
+                    <tr>
+                        <td class="id-badge">#{{ $usuario->id }}</td>
+                        <td>{{ $usuario->nombre }}</td>
+                        <td>{{ $usuario->apellidos }}</td>
+                        <td style="color: var(--blue-neon)">{{ $usuario->correo }}</td>
+                        <td>{{ $usuario->edad }} años</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+</div>   
 </body>
 </html>
